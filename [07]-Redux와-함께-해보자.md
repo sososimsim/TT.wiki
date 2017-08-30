@@ -149,5 +149,44 @@ reducer를 작성해봅시다.
 > {todaysTodos: [/*...*/], triedTodos: [/*...*/]}가 기본값이 아니라, ㄹ
 > todaysTodo reducer에서는 그냥 todaysTodos의 기본 데이터를 배열로 넣고, triedTodo reducer에서는 또 그냥 triedTodos 기본 배열을 넣고....? 
 
+reducer가 2개 이상이라면, `combineReducers`를 사용해 하나로 합쳐주어야 합니다. 
+```javascript
+//src/reducers/index.js
+import { combineReducers } from 'redux';
+
+//합칠 reducer들을 불러옵니다.
+import todaysTodo from './todaysTodo';
+import triedTodo from './triedTodo';
+
+const reducers = combineReducers({
+  todaysTodo, triedTodo
+});
+
+export default reducers;
+```
+
+#### Store
+redux를 사용하는 어플리케이션에서 store는 하나만 있어야 합니다. 
+redux의 `createStore`를 사용하여 Store를 만들 수 있습니다. 
+```
+createStore(reducers) => store
+```
+
+어플리케이션의 index.js에서 스토어를 만들어봅니다. 
+```javascript
+//src/index.js
+import { createStore } from 'redux';
+import reducers from './reducers';
+
+const store = createStore(reducers);
+```
+끝! 스토어를 만들었어요. 
+
+#### 스토어와 함께 할 수 있는 일들 
+#### dispatch(action) : action을 reducer로 보냅니다.     
+dispatch가 실행되면 store는 현재 자신의 상태와, 전달받은 action을 reducer로 함께 전달합니다. 그러면 reducer는 action의 type에 따라 필요한 변화가 무엇인지 알아내어, 상태를 변경하고, 변경한 상태를 store로 되돌려줍니다. 
+#### getState() : 현재 store의 상태를 반환합니다. 
+#### subscribe(listener) : 상태가 바뀔 때마다 실행할 콜백함수(listener)를 등록합니다. 
+
 #### 참고 링크 
 https://www.vobour.com/book/view/SiDR6QXtoCayx7afd
