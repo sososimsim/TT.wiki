@@ -197,5 +197,56 @@ unsubscribe();
 하지만 그러면 결국 또 자식으로, 그 자식의 자식으로 계속 store를 내려주어야 하는 상황이 생기게 되는데,    
 이런 상황을 방지하고 react에서 redux를 좀 더 효율적으로 쓸 수 있도록 하기 위해 사용하는 것이 react-redux입니다. 
 
+#### react-redux
+react-redux에서 중요한 것이 2가지 있습니다. 
+- Provider
+- connect 
+
+#### Provider 
+Provider는 하나의 컴포넌트입니다. 
+```javascript
+<Provider store={store}>
+    <App/>
+</Provider>
+```
+요렇게 어플리케이션을 Provider로 감싸서 store를 넣어주면, Provider가 복잡한 일들을 알아서 해결해줍니다. 
+
+#### connect 
+Provider로 감싸주고, store를 내려주었어도 아직 컴포넌트에서 실제로 store를 사용할 수는 없습니다.     
+실제로 내려주는 store를 사용하기 위한 것이 connect함수입니다.     
+connect함수는 컴포넌트를 redux에 연결하는 또다른 함수를 반환해줍니다.     
+```
+connect([...options])
+```
+반환되는 함수에 컴포넌트를 넣어서 실행하면, redux에 연결된 **새로운** 컴포넌트가 반환됩니다. 
+```javascript
+connect()(Component)
+```
+
+#### connect의 옵션들
+```javascript
+connect()(Component)
+```
+이렇게 connect에 전달한 옵션이 별도로 없으면 this.props.store로 접근할 수 있습니다. 
+즉, 컴포넌트 안에서 필요한 부분에서 
+```javascript
+todos = { this.props.store.getState() } 
+```
+와 같이 사용할 수 있는 것이죠.     
+
+하지만 옵션을 적절히 주면 더 깔끔하게 사용할 수 있습니다.     
+connect함수에 전달할 수 있는 옵션들은 이런 것들이 있습니다.     
+````javascript
+connect(
+    [mapStateToProps], 
+    [mapDispatchToProps], 
+    [mergeProps], 
+    [options]
+);
+````
+이 중 `mapStateToProps`, `mapDispatchToProps`, `mergeProps`는 함수 형태의 파라미터입니다. 
+- mapStateToProps : state를 파라미터로 받아서 state를 해당 컴포넌트의 props로 연결해줍니다. 
+- mapDispatchToProps : 마찬가지로 dispatch를 받아서, props로 연결해줍니다. 
+
 #### 참고 링크 
 https://www.vobour.com/book/view/SiDR6QXtoCayx7afd
