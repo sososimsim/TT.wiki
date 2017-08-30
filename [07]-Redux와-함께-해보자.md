@@ -187,6 +187,15 @@ const store = createStore(reducers);
 dispatch가 실행되면 store는 현재 자신의 상태와, 전달받은 action을 reducer로 함께 전달합니다. 그러면 reducer는 action의 type에 따라 필요한 변화가 무엇인지 알아내어, 상태를 변경하고, 변경한 상태를 store로 되돌려줍니다. 
 #### getState() : 현재 store의 상태를 반환합니다. 
 #### subscribe(listener) : 상태가 바뀔 때마다 실행할 콜백함수(listener)를 등록합니다. 
+구독을 취소하고 싶다면 subscribe()가 반환해주는 걸 다시 실행하면 됩니다. 
+```javascript
+const unsubscribe = subscribe(listener);
+unsubscribe();
+```
+
+이렇게 해서 액션, 리듀서로 만든 스토어를 `<App/>`에 props로 넣어주고, 하위 컴포넌트들에서 사용할 수 있습니다.     
+하지만 그러면 결국 또 자식으로, 그 자식의 자식으로 계속 store를 내려주어야 하는 상황이 생기게 되는데,    
+이런 상황을 방지하고 react에서 redux를 좀 더 효율적으로 쓸 수 있도록 하기 위해 사용하는 것이 react-redux입니다. 
 
 #### 참고 링크 
 https://www.vobour.com/book/view/SiDR6QXtoCayx7afd
